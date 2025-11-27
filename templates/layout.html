@@ -1,0 +1,37 @@
+<!-- copy tag -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% block title %}FocusFlow{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="shortcut icon" href="/static/icons/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/static/icons/favicon.ico">
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">✨ MyTodo</div>
+    <div class="nav">
+      {% if user %}
+        <span class="who">Hello, {{ user.username }}{% if user.is_admin %} (admin){% endif %}</span>
+        <a class="btn" href="/logout">Logout</a>
+      {% else %}
+        <a class="btn" href="/login">Admin Login</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <small>Real-time todos • FastAPI • WebSockets</small>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

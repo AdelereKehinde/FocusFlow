@@ -1,0 +1,53 @@
+<!-- copy tag -->
+{% extends "layout.html" %}
+{% block title %}Todos - Admin{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Your Todos</h2>
+
+  <form id="createForm" method="post" action="/create" class="inline-form">
+    <input name="title" placeholder="New todo title" required />
+    <input name="description" placeholder="Short description" />
+    <button class="primary">Add</button>
+  </form>
+
+  <div class="controls">
+    <input id="search" placeholder="Search todos..." />
+    <select id="filter">
+      <option value="all">All</option>
+      <option value="done">Done</option>
+      <option value="undone">Undone</option>
+      <option value="new">Newest</option>
+    </select>
+  </div>
+
+  <ul id="todoList" class="todo-list">
+    {% for t in todos %}
+      <li data-id="{{ t.id }}" class="todo {% if t.done %}done{% endif %}">
+        <div class="left">
+          <form method="post" action="/toggle/{{ t.id }}" class="toggle-form">
+            <button type="submit" class="checkbox">{% if t.done %}✓{% else %}&nbsp;{% endif %}</button>
+          </form>
+        </div>
+        <div class="mid">
+          <div class="title">{{ t.title }}</div>
+          <div class="meta">{{ t.description }} • {{ t.created_at.strftime("%Y-%m-%d %H:%M") }}</div>
+        </div>
+        <div class="right">
+          <details class="editbox">
+            <summary>edit</summary>
+            <form method="post" action="/edit/{{ t.id }}" class="edit-form">
+              <input name="title" value="{{ t.title }}" required/>
+              <input name="description" value="{{ t.description }}" />
+              <button>Save</button>
+            </form>
+          </details>
+          <form method="post" action="/delete/{{ t.id }}" onsubmit="return confirm('Delete todo?');">
+            <button class="danger">Delete</button>
+          </form>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
