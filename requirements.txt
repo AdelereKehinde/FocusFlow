@@ -3,7 +3,8 @@ uvicorn[standard]
 jinja2
 sqlalchemy
 databases
-passlib[bcrypt]
+bcrypt==4.1.2
+passlib[bcrypt]==1.7.4
 python-multipart
 itsdangerous
 aiofiles
